@@ -182,9 +182,10 @@ public class ConsoleUI {
     }
 
     /**
-     * Drives the navigation (forward / back / quit) of a paged list, showing
-     * "Page x of y" and the elements of the current page; a page past the last one
-     * is simply empty, it is not an error.
+     * Drives the navigation of a paged list: next, previous, jump to a given page number,
+     * or quit. Shows "Page x of y" and the elements of the current page. Going next past
+     * the last page (or jumping to a page number past it) is not an error, it simply shows
+     * an empty page.
      *
      * @param label the name of the list, shown in the page header
      * @param fetch fetches the page for a given Pageable
@@ -201,14 +202,25 @@ public class ConsoleUI {
             } else {
                 page.getElementsOnPage().forEach(u -> System.out.println("  " + u));
             }
-            System.out.print("[n]ext / [p]revious / [q]uit: ");
+            System.out.print("[n]ext / [p]revious / page number / [q]uit: ");
             String choice = scanner.nextLine().trim().toLowerCase();
-            if (choice.equals("n") && pageNumber + 1 < totalPages) {
+            if (choice.equals("n")) {
                 pageNumber++;
-            } else if (choice.equals("p") && pageNumber > 0) {
-                pageNumber--;
+            } else if (choice.equals("p")) {
+                pageNumber = Math.max(0, pageNumber - 1);
             } else if (choice.equals("q")) {
                 return;
+            } else {
+                try {
+                    int typed = Integer.parseInt(choice) - 1;
+                    if (typed < 0) {
+                        System.out.println("Error: the page number must be at least 1.");
+                    } else {
+                        pageNumber = typed;
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Unknown option.");
+                }
             }
         }
     }
