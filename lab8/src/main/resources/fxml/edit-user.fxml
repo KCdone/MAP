@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="320.0" spacing="10.0" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="gui.EditUserController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+    <Label text="Username:"/>
+    <TextField fx:id="usernameField"/>
+    <Label text="First name:"/>
+    <TextField fx:id="firstNameField"/>
+    <Label text="Last name:"/>
+    <TextField fx:id="lastNameField"/>
+    <Label text="Email:"/>
+    <TextField fx:id="emailField"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button onAction="#onSave" text="Save"/>
+        <Button onAction="#onCancel" text="Cancel"/>
+    </HBox>
+</VBox>
